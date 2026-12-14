@@ -47,7 +47,7 @@ Words used below: *source* is the personal repository being published, read at a
 
 ## Working now
 
-Written at stage 4, measured at stage 5 (2026-12-13), hardened after the fresh review (v0.3, 2026-12-14) [measurement: `python3 engine/test_canary.py`, 27 of 27 at v1.0.0, 32 of 32 at v1.0.1; regression: `argumaxima-arch` v2.1.5 equals the public copy; self word check, 2026-12-14]. Measured in a publisher session and on the host on 2026-12-14: the denied domains (T14), the harness write limits (T22), the kit hook (T13). v0.4 measured 2026-12-14: the kit's `.git/` and `.githooks/` refused (deny rule for Edit, sandbox "Read-only file system" for git config and commit). v0.4.1 measured 2026-12-14: root-anchored deny rules refuse `/STATE.md`, `/engine/**`, `/README.md` (deny rule, also for Bash `>>`; mounts read-only) and leave `project/STATE.md` and `project/log/*/README.md` writable.
+Written at stage 4, measured at stage 5 (2026-12-13), hardened after the fresh review (v0.3, 2026-12-14) [measurement: `python3 engine/test_canary.py`, 27 of 27 at v1.0.0, 32 of 32 at v1.0.1, 33 of 33 at v1.0.3; regression: `argumaxima-arch` v2.1.5 equals the public copy; self word check, 2026-12-14]. Measured in a publisher session and on the host on 2026-12-14: the denied domains (T14), the harness write limits (T22), the kit hook (T13). v0.4 measured 2026-12-14: the kit's `.git/` and `.githooks/` refused (deny rule for Edit, sandbox "Read-only file system" for git config and commit). v0.4.1 measured 2026-12-14: root-anchored deny rules refuse `/STATE.md`, `/engine/**`, `/README.md` (deny rule, also for Bash `>>`; mounts read-only) and leave `project/STATE.md` and `project/log/*/README.md` writable.
 
 | Mechanism | Where | Closes the risk |
 |---|---|---|

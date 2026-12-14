@@ -12,7 +12,7 @@
 ## Constraints
 
 - Claude never pushes and never creates GitHub repositories; `git push` is denied in settings. Git writes in public repositories (commit, tag) are host commands the owner runs [owner].
-- The sandbox stubs files named `.gitmodules` in the start folder (seen 2026-12-04 in the hub); inside `stage/` the export writes it (measured 2026-12-13), and the host step writes it otherwise.
+- The sandbox stubs files named `.gitmodules` in the start folder (seen 2026-12-04 in the hub); inside `stage/` the export writes it (measured 2026-12-13), and the host step writes it otherwise. A later session finds the `.gitmodules` of an earlier dry run held by the sandbox; since v1.0.3 the export leaves it in place instead of stopping (canary).
 - Every file in git is English (hub ADR 0008); the main README of each public repository also gets Russian and Ukrainian versions [owner, 2026-12-13].
 - Nothing personal in this repository: names, paths, private words and per-target settings live in `project/` only, because this repository is published too [owner, 2026-12-13].
 

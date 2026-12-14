@@ -123,10 +123,17 @@ def main():
     lic = tree_files(KIT / "licenses") if cfg.get("licenses", True) else {}
 
     dst.mkdir(parents=True, exist_ok=True)
+    held = False         # a .gitmodules the sandbox mounted over at session start (v1.0.3)
     for item in dst.iterdir():
         if item.name == ".git":
             continue
-        shutil.rmtree(item) if item.is_dir() and not item.is_symlink() else item.unlink()
+        try:
+            shutil.rmtree(item) if item.is_dir() and not item.is_symlink() else item.unlink()
+        except OSError as e:
+            if item.name != ".gitmodules":
+                raise
+            held = True
+            print(f"  stage .gitmodules held by the sandbox ({e.strerror}): left in place")
 
     final = {}
     for p in wanted:
@@ -153,6 +160,8 @@ def main():
         text = "".join(f'[submodule "{s["path"]}"]\n\tpath = {s["path"]}\n\turl = {s["url"]}\n' for s in subs)
         final[".gitmodules"] = "generated"
         try:
+            if held:         # a write may land in /dev/null and look like success
+                raise OSError("held by the sandbox")
             (dst / ".gitmodules").write_text(text)
         except OSError:      # the Claude Code sandbox may mount over .gitmodules (open question 2)
             final[".gitmodules"] = "generated-host"

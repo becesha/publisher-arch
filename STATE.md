@@ -1,6 +1,6 @@
 # State of the harness
 
-The development of the publisher harness. Written by the architect in the hub (`library/publisher`). The state of publishing lives in `project/STATE.md`. Rewritten whole. Last update: 2026-12-14 (v1.0.2).
+The development of the publisher harness. Written by the architect in the hub (`library/publisher`). The state of publishing lives in `project/STATE.md`. Rewritten whole. Last update: 2026-12-14 (v1.0.3).
 
 ## Where we are
 
@@ -10,13 +10,15 @@ v1.0.1, 2026-12-14 (final review M3, L1, L2): the config guard checks what git i
 
 v1.0.2, 2026-12-14: text only, after the stranger review of the first public copy (no blocker): the README names the three local pieces a new user adds (`upstream`, `CLAUDE.local.md`, `settings.local.json`) and says that hub records and versions before v1.0.2 are private; examples use a made-up target; the 16 `Write(...)` deny rules are gone, because Claude Code reported that they never match and that the `Edit(...)` rules beside them cover writes [measurement: Claude Code v2.1.332 startup warnings, 2026-12-14].
 
+v1.0.3, 2026-12-14: the export's stage cleanup no longer stops on a `stage/<target>/.gitmodules` that the sandbox holds from an earlier dry run (a mount point: removing it fails). It is left in place, the export does not write into it (a write could land in `/dev/null` and look like success), and `.gitmodules` is marked `generated-host`, so the scan warns and the host commit step writes it. Canary 33 of 33; the new case fails on v1.0.2 (measured 2026-12-14).
+
 ## Open
 
 - The seven public commits of the first case carry the owner's time zone (T9): known.
 
 ## Next
 
-The first public release of `publisher-arch` at v1.0.2 (stage 8): the owner follows the handoff.
+`publisher-arch` v1.0.2 is public (2026-12-14, stage 8 closed). Next: the first full release in a publisher session, with v1.0.3 installed in the owner's working copy; a public `publisher-arch` v1.0.3 only when the owner asks.
 
 ## Rejected, do not suggest again
 

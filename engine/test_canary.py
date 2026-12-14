@@ -240,6 +240,21 @@ def main():
         else:
             print("skip  gitleaks plant: gitleaks is not installed here")
 
+        # v1.0.3: a stage .gitmodules the sandbox holds (a mount point: unlink fails) must not stop the export.
+        # Simulated with a .gitmodules that cannot be removed; the real case is a sandbox mount.
+        make_target(kit, "held", tmp / "src-clean")
+        with open(kit / "targets/held/target.toml", "a") as t:
+            t.write('\n[[submodule]]\npath = "lib/x"\nurl = "https://github.com/example/x.git"\ntarget = "clean"\n')
+        locked = root / "stage/held/.gitmodules/locked"
+        (locked / "f").parent.mkdir(parents=True)
+        (locked / "f").write_text("x")
+        locked.chmod(0o500)
+        r = engine("export.py", "held", "v1.0.0")
+        locked.chmod(0o700)
+        srcs = (kit / "log/held/sources.txt").read_text() if (kit / "log/held/sources.txt").exists() else ""
+        expect(r.returncode == 0 and "held by the sandbox" in r.stdout and ".gitmodules\tgenerated-host" in srcs,
+               "a stage .gitmodules held by the sandbox is left in place; the host step writes it")
+
     print(f"canary: {sum(results)} of {len(results)} expectations met")
     sys.exit(0 if all(results) else 1)
 
