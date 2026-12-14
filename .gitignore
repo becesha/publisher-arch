@@ -1,0 +1,22 @@
+# secrets: never tracked (gitleaks only catches recognisable keys)
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+.claude/settings.local.json
+CLAUDE.local.md
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.swp
+
+# workspace layout (ADR 0007 of ArchMaxima): the project is its own repository
+/project/
+
+# publisher working copy: the private kit and the public copies are separate gits
+/repos/
+/stage/
+/checks/

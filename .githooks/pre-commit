@@ -1,0 +1,4 @@
+#!/bin/sh
+# Pre-commit secrets scan. Fails closed: no scanner, no commit.
+command -v gitleaks >/dev/null 2>&1 || { echo "gitleaks not installed: commit blocked" >&2; exit 1; }
+exec gitleaks git --pre-commit --redact --staged --verbose --config .gitleaks.toml

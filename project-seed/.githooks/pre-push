@@ -1,0 +1,4 @@
+#!/bin/sh
+# The private kit is never pushed anywhere (publisher threat T13).
+echo "pre-push: project/ is the private kit and has no remote. Push refused." >&2
+exit 1

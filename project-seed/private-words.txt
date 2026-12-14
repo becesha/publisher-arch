@@ -1,0 +1,3 @@
+# One word or phrase per line, matched case-insensitively in every exported file.
+# Names of people and their projects, host and personal folder names, the email user part, anything that must never be public.
+# Never exported, never quoted in reports: the scan names file and line only.

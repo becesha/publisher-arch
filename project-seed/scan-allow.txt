@@ -1,0 +1,2 @@
+# path<TAB>reason: a file exempt from the path and private-word checks (it still gets the email, link and secret checks).
+# Use only for files that must name a pattern, such as a privacy check script. Max approves every line.

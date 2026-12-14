@@ -1,0 +1,6 @@
+# Secrets scanner config (gitleaks 8.x) for this repository and for every export the scan checks
+# (engine/scan.py passes it with --config). Built-in rules only: never add an allowlist here.
+title = "Architecture gitleaks config"
+
+[extend]
+useDefault = true

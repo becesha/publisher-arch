@@ -1,0 +1,11 @@
+# Settings shared by every target. Private: lives in project/, never in the harness.
+
+[identity]
+# The only author and committer of public commits. Use the GitHub noreply address
+# (Settings > Emails: "Keep my email addresses private"); ID form: <id>+<login>@users.noreply.github.com
+name = "<public name>"
+email = "<id>+<login>@users.noreply.github.com"
+
+[scan]
+# Emails allowed in public files; any other email fails the scan.
+allowed_email_regex = '(^git@github\.com$|@users\.noreply\.github\.com|noreply@anthropic\.com|@example\.(com|org|net))$'

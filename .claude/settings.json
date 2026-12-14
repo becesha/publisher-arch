@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git -C * push *)",
+      "Bash(git -C * push)",
+      "Bash(git remote add *)",
+      "Bash(git -C * remote add *)",
+      "Bash(gh *)",
+      "Bash(python3 engine/export.py *--comm*)",
+      "Bash(* engine/export.py *--comm*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Edit(/.claude/**)",
+      "Edit(/engine/**)",
+      "Edit(/docs/**)",
+      "Edit(/.githooks/**)",
+      "Edit(/project-seed/**)",
+      "Edit(/CLAUDE.md)",
+      "Edit(/README.md)",
+      "Edit(/STATE.md)",
+      "Edit(/GLOSSARY.md)",
+      "Edit(/LICENSE)",
+      "Edit(/LICENSE-docs)",
+      "Edit(/.gitignore)",
+      "Edit(/.gitleaks.toml)",
+      "Edit(/project/.git/**)",
+      "Edit(/project/.githooks/**)",
+      "Edit(/repos/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.netrc)",
+      "Read(~/.git-credentials)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(git tag *)",
+      "Bash(git -C * commit *)",
+      "Bash(git -C * tag *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "deniedDomains": [
+        "github.com",
+        "*.github.com",
+        "*.githubusercontent.com"
+      ]
+    }
+  }
+}
